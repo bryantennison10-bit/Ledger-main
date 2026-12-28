@@ -1,0 +1,36 @@
+# ===== Private / sensitive (kabhi upload mat karna) =====
+files/ledger.db
+*.db
+*.sqlite
+*.sqlite3
+files/sync_config.json
+sync_config.json
+*.jks
+*.keystore
+key.properties
+**/android/key.properties
+local.properties
+**/android/local.properties
+.env
+
+# ===== Python =====
+__pycache__/
+*.pyc
+
+# ===== Windows shortcuts =====
+*.lnk
+
+# ===== IDE / OS =====
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ===== Flutter / Android build =====
+.dart_tool/
+.flutter-plugins-dependencies
+build/
+.gradle/
+*.apk
+*.aab
