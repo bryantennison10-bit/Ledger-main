@@ -73,6 +73,7 @@ class App(ctk.CTk):
         self.v_amount = tk.StringVar()
         self.v_month = tk.StringVar(value="All")
         self.v_search = tk.StringVar()
+        self.v_show = tk.StringVar(value="All")
 
         self._build()
         self._style_trees()
@@ -207,8 +208,12 @@ class App(ctk.CTk):
                                           text_color=TEXT, button_color="white", button_hover_color="#eee",
                                           command=lambda _: self.refresh())
         self.cb_month.pack(side="left", padx=(6, 16))
+        ctk.CTkLabel(bar, text="Type:", font=(F, 12), text_color=TEXT).pack(side="left", padx=(0, 6))
+        ctk.CTkOptionMenu(bar, variable=self.v_show, values=["All", "Income", "Expense"], width=100,
+                          fg_color="white", text_color=TEXT, button_color="white", button_hover_color="#eee",
+                          command=lambda _: self.refresh()).pack(side="left", padx=(0, 12))
         ctk.CTkLabel(bar, text="Search:", font=(F, 12), text_color=TEXT).pack(side="left")
-        s = ctk.CTkEntry(bar, textvariable=self.v_search, width=190, fg_color="white", placeholder_text="🔍")
+        s = ctk.CTkEntry(bar, textvariable=self.v_search, width=130, fg_color="white", placeholder_text="🔍")
         s.pack(side="left", padx=6)
         s.bind("<KeyRelease>", lambda e: self.refresh())
         for text, cmd, color in (("Export CSV", self.export_csv, TEXT), ("Sync setup", self.open_setup, TEXT),
@@ -409,7 +414,9 @@ class App(ctk.CTk):
             months = sorted(set(months) | {self.v_month.get()}, reverse=True)
         self.cb_month.configure(values=["All"] + months)
         m, q = self.v_month.get(), self.v_search.get().strip().lower()
+        kind = self.v_show.get()
         shown = [r for r in full if (m == "All" or r[1].startswith(m))
+                 and (kind == "All" or bool(r[5]) == (kind == "Income"))
                  and (not q or q in (r[2] or "").lower() or q in (r[3] or "").lower())]
 
         self.tree.delete(*self.tree.get_children())

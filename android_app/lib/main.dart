@@ -214,7 +214,7 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
   List<Entry> all = [];
-  String month = 'All', q = '';
+  String month = 'All', q = '', type = 'All';
   String status = 'Sync off';
   Color statusColor = Colors.white70;
   bool syncing = false;
@@ -323,6 +323,7 @@ class _HomeState extends State<Home> {
   List<Entry> get shown => all
       .where((e) =>
           (month == 'All' || e.date.startsWith(month)) &&
+          (type == 'All' || e.isCredit == (type == 'Income')) &&
           (q.isEmpty || e.details.toLowerCase().contains(q) || e.category.toLowerCase().contains(q)))
       .toList();
 
@@ -532,6 +533,18 @@ class _HomeState extends State<Home> {
               const SizedBox(height: 8),
               Text('Monthly income: ₹${money(curInc)}', style: const TextStyle(color: Color(0xFF4ADE80))),
             ]),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: SegmentedButton<String>(
+              segments: const [
+                ButtonSegment(value: 'All', label: Text('All')),
+                ButtonSegment(value: 'Income', label: Text('Income')),
+                ButtonSegment(value: 'Expense', label: Text('Expense')),
+              ],
+              selected: {type},
+              onSelectionChanged: (s) => setState(() => type = s.first),
+            ),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
